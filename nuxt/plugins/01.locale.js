@@ -30,8 +30,10 @@ export default defineNuxtPlugin(async ({ vueApp, $pinia }) => {
     return {
         provide: {
             translator: $translator,
-            __: $translator.__.bind($translator),
-            n__: $translator.n__.bind($translator),
+            // The method is looked up on every call, so a wrapper of the translator (typography of a
+            // project, markers of the frontend editor of @crudadmin/website) applies to $__ too
+            __: (...args) => $translator.__(...args),
+            n__: (...args) => $translator.n__(...args),
         },
     };
 });
