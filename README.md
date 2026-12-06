@@ -1,8 +1,12 @@
 # @crudadmin/helpers
 
 Shared Nuxt layer for CrudAdmin backed frontends: axios wrapper, gettext
-translator, Pinia stores, modals, toasts, the frontend editor bootstrap and
-url based localization.
+translator, Pinia stores, modals, toasts and url based localization.
+
+`installEditor()`, the bootstrap of the frontend editor, moved to the layer of
+`@crudadmin/website`, which runs it by itself. The composable is deprecated:
+without `@crudadmin/website` it still works, with it it does nothing. Remove its
+call from the app.
 
 ```js
 // nuxt.config.ts

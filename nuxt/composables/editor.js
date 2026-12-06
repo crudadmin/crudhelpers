@@ -1,4 +1,18 @@
+/*
+ * @deprecated The handshake of the frontend editor moved to @crudadmin/website, whose layer runs it
+ * by itself: remove the call of installEditor() from the app. Without the package it still works
+ * as before, it will be removed in the next major version.
+ */
 export const installEditor = async () => {
+    // The layer of @crudadmin/website installs the editor itself
+    if (typeof window !== 'undefined' && window.__crudadminWebsite) {
+        console.warn('[@crudadmin/helpers] installEditor() is run by @crudadmin/website, remove its call from the app.');
+
+        return;
+    }
+
+    console.warn('[@crudadmin/helpers] installEditor() is deprecated, extend the layer of @crudadmin/website, which installs the frontend editor by itself.');
+
     const storageKey = 'ca_admin_token';
 
     const token = getQueryParam('admin_token');
